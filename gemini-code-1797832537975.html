@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f4ef">
+  <title>Yamoha — Small Memories, Made Personal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">Thoughtful digital templates, made for you</div>
+
+  <header class="header">
+    <div class="wrap nav">
+      <a href="#home" class="logo" onclick="showPage('home');return false">yamoha<span>.</span></a>
+      <nav class="navlinks" id="navlinks" aria-label="Primary navigation">
+        <a href="#home" data-nav="home" class="active" onclick="showPage('home');return false">Home</a>
+        <a href="#shop" data-nav="shop" onclick="navigateToSection('shop');return false">Shop</a>
+        <a href="#about" data-nav="about" onclick="navigateToSection('about');return false">About</a>
+        <a href="#contact" data-nav="contact" onclick="navigateToSection('contact');return false">Contact</a>
+        <a href="#redeem" data-nav="redeem" onclick="showPage('redeem');return false">Redeem Code</a>
+      </nav>
+      <div class="navright">
+        <button class="iconbtn" type="button" onclick="showPage('cart')" aria-label="Open shopping bag">
+          Bag <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="menu-btn" type="button" id="menuBtn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="navlinks">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="nav-backdrop" id="navBackdrop" onclick="closeMobileMenu()"></div>
+
+  <main>
+    <!-- Home View -->
+    <section id="homePage">
+      <section class="hero" id="home">
+        <div class="wrap hero-grid">
+          <div>
+            <div class="eyebrow">Yamoha &middot; Editable digital templates</div>
+            <h1>Small details,<br><i>made personal.</i></h1>
+            <p>Explore our curated editable templates—designed to make your everyday projects, gifts, and moments easier.</p>
+            <div class="actions">
+              <button class="btn" type="button" onclick="navigateToSection('shop')">Shop now</button>
+              <button class="btn secondary" type="button" onclick="showPage('redeem')">Redeem Template</button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-card">
+              <div class="art-photo">Your memories<br>will go here</div>
+              <div class="art-caption">little moments &#9825;</div>
+            </div>
+            <div class="art-tag">made with meaning</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="shop">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">The collection</div>
+              <h2>A keepsake for every story.</h2>
+            </div>
+            <p>Choose an editable template, add it to your bag, and redeem it with your one-time access code.</p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter products by category">
+            <button type="button" class="filter-btn active" data-filter="all" onclick="setCategoryFilter('all', this)">All</button>
+            <button type="button" class="filter-btn" data-filter="templates" onclick="setCategoryFilter('templates', this)">Templates</button>
+            <button type="button" class="filter-btn" data-filter="website" onclick="setCategoryFilter('website', this)">Website</button>
+            <button type="button" class="filter-btn" data-filter="ppt" onclick="setCategoryFilter('ppt', this)">PPT</button>
+            <button type="button" class="filter-btn" data-filter="sheet" onclick="setCategoryFilter('sheet', this)">Sheet</button>
+            <button type="button" class="filter-btn" data-filter="schedule" onclick="setCategoryFilter('schedule', this)">Schedule</button>
+          </div>
+          <div class="products" id="productGrid"></div>
+
+          <div class="notice" style="margin-top:34px;background:var(--white);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius-md);padding:22px 24px">
+            <div class="eyebrow" style="margin-bottom:6px">Customized Templates</div>
+            <h3 style="font-family:Georgia,serif;font-size:22px;font-weight:500;margin:0 0 8px;color:var(--ink)">What does Customized mean?</h3>
+            <p class="sub" style="color:var(--ink-soft);font-size:13.5px;line-height:1.7">
+              "Don't want to edit the template yourself? No worries! With our Customized Template, Yamoha will do the editing for you. Simply choose your preferred color, purchase the product, and once your payment is confirmed, we'll contact you to ask what names, messages, photos, or other details you'd like to include. We'll personalize your template based on your preferences!"
+            </p>
+            <div class="steps" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:20px">
+              <div class="step"><b>01</b><h3>Choose Your Color</h3><p>Browse our available Brown, Burgundy, and Blue templates. Choose the design and color you like best.</p></div>
+              <div class="step"><b>02</b><h3>Preview Your Template</h3><p>Click the Preview button to see the template design before purchasing.</p></div>
+              <div class="step"><b>03</b><h3>Place Your Order</h3><p>Add your selected Customized Template to your bag and complete checkout.</p></div>
+              <div class="step"><b>04</b><h3>We'll Customize It!</h3><p>Once payment is confirmed, Yamoha will contact you to collect your details.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="wrap">
+          <div class="eyebrow">Simple as that</div>
+          <h2>How to order</h2>
+          <div class="steps">
+            <div class="step"><b>01</b><h3>Choose your template</h3><p>Pick your favorite design and preview the samples.</p></div>
+            <div class="step"><b>02</b><h3>Add to bag</h3><p>Add one or more templates to your shopping bag.</p></div>
+            <div class="step"><b>03</b><h3>Confirm order</h3><p>Enter your name and Gmail address at checkout.</p></div>
+            <div class="step"><b>04</b><h3>Pay online</h3><p>Complete your payment via QR code and chat confirmation.</p></div>
+            <div class="step"><b>05</b><h3>Redeem your link</h3><p>Enter your one-time code to unlock your template link.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section soft reviews-section" id="reviews">
+        <div class="wrap">
+          <div class="eyebrow">Buyer love</div>
+          <h2>What our customers say</h2>
+        </div>
+        <div class="reviews-marquee" aria-label="Customer reviews">
+          <div class="reviews-track" id="reviewsTrack"></div>
+        </div>
+      </section>
+
+      <section class="section soft">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Need to know</div>
+              <h2>Frequently asked questions</h2>
+            </div>
+          </div>
+          <div class="faq-grid">
+            <details class="faq-item">
+              <summary>How do I order a template?</summary>
+              <p>Add your chosen template to the bag, check out with your Gmail address, and arrange payment via chat. Once confirmed, we will send you a unique one-time code to unlock your template on the Redeem Code page.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Do you accept cash on delivery?</summary>
+              <p>No. All Yamoha templates follow an online-payment-only policy. Cash on delivery is not offered.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can a one-time access code be used twice?</summary>
+              <p>No. Each access code is verified on our server and immediately marked as Used after redemption, so please save your template link right away.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="wrap contact-cta">
+          <div class="eyebrow">Say hello</div>
+          <h2>We'd love to hear from you.</h2>
+          <p class="sub">For questions about your order, product variations, or templates, contact the Yamoha team.</p>
+          <a class="btn secondary" href="mailto:craftsbyhagi@gmail.com">Email us</a>
+        </div>
+      </section>
+    </section>
+
+    <!-- Shopping Bag View -->
+    <section class="view" id="cartPage">
+      <div class="wrap">
+        <div class="eyebrow">Your selection</div>
+        <h1 class="page-title">Shopping bag</h1>
+        <p class="sub">Your chosen templates, all in one place.</p>
+        <div class="layout-two">
+          <div class="panel" id="cartItems"></div>
+          <aside class="panel">
+            <h3 class="panel-title">Order summary</h3>
+            <div class="summary-line"><span>Subtotal</span><b id="cartSubtotal">₱0.00</b></div>
+            <div class="summary-line"><span>Delivery fee</span><b id="cartShipping">Free</b></div>
+            <div class="notice">No shipping fee. Redeem with your one-time code after payment confirmation.</div>
+            <div class="summary-line total"><span>Total</span><b id="cartTotal">₱0.00</b></div>
+            <button class="btn full" style="margin-top:16px" type="button" id="checkoutBtn" onclick="showPage('checkout')">Proceed to checkout</button>
+            <button class="btn secondary full" style="margin-top:10px" type="button" onclick="navigateToSection('shop')">Continue shopping</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checkout View -->
+    <section class="view" id="checkoutPage">
+      <div class="wrap">
+        <div class="eyebrow">Almost yours</div>
+        <h1 class="page-title">Checkout</h1>
+        <p class="sub">Complete your order request below. Payment arrangements are confirmed through chat.</p>
+        <div class="layout-two">
+          <form class="panel" id="checkoutForm" novalidate>
+            <h3 class="panel-title">Template Checkout</h3>
+            <div class="notice">
+              No delivery address is needed. After confirming your order, return to the Home page and click <b>Redeem Template</b> to enter your one-time access code.
+            </div>
+            <div class="form-grid" style="margin-bottom:18px">
+              <div class="field full">
+                <label for="templateName">Full Name *</label>
+                <input id="templateName" name="templateName" autocomplete="name" placeholder="Juan Dela Cruz" required>
+              </div>
+            </div>
+            <h3 class="panel-title" style="margin-top:26px">Gmail Address</h3>
+            <div class="field" style="margin-bottom:16px">
+              <label for="customerGmail">Gmail Address (Required) *</label>
+              <input id="customerGmail" name="customerGmail" type="email" autocomplete="email" required placeholder="yourname@gmail.com">
+              <p class="sub" style="font-size:12px;margin-top:4px">Only valid <b>@gmail.com</b> addresses are accepted.</p>
+            </div>
+            <h3 class="panel-title" style="margin-top:26px">Payment</h3>
+            <div class="notice">Payment arrangements will be discussed through chat. Your order will initially be marked as <b>Unpaid</b>.</div>
+            <div class="notice hidden" id="checkoutCustomNotice" style="border-left-color:var(--sage-ink);background:#eef3ec">
+              Your customized template will be personalized after your payment is confirmed.
+            </div>
+            <label class="checkbox-label">
+              <input type="checkbox" id="agree" required>
+              <span>I agree to the store's terms and conditions and understand that payment arrangements will be confirmed through chat.</span>
+            </label>
+            <div id="checkoutError" class="error" role="alert"></div>
+            <button class="btn full" id="submitOrderBtn" type="submit" style="margin-top:20px">Confirm order request</button>
+          </form>
+          <aside class="panel">
+            <h3 class="panel-title">Your order</h3>
+            <div id="checkoutSummary"></div>
+            <div class="summary-line" style="margin-top:16px"><span>Subtotal</span><b id="checkoutSubtotal">₱0.00</b></div>
+            <div class="summary-line"><span>Delivery fee</span><b>Free</b></div>
+            <div class="summary-line total"><span>Total</span><b id="checkoutTotal">₱0.00</b></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order Confirmation View -->
+    <section class="view" id="confirmationPage">
+      <div class="wrap">
+        <div class="panel success">
+          <div class="check">&#10003;</div>
+          <div class="eyebrow">Order created</div>
+          <h2>Thank you for choosing Yamoha.</h2>
+          <p class="sub">Your order has been recorded! Please <b>message us for payment</b>. Once payment is confirmed, we will send your One-Time Code in chat.</p>
+
+          <div class="qr-box hidden" id="paymentQrBox">
+            <div class="eyebrow">Scan to Pay</div>
+            <p class="sub" id="paymentQrLabel" style="font-size:12.5px;margin-top:4px"></p>
+            <img id="paymentQrImg" src="" alt="Payment QR Code">
+            <a id="paymentQrLink" href="#" target="_blank" rel="noopener noreferrer" class="btn small secondary" style="margin-top:6px">Open QR Code</a>
+          </div>
+
+          <div class="notice hidden" id="customizedInstructions" style="text-align:left;margin:20px auto 0;max-width:520px;background:var(--white);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius-md);padding:18px 20px">
+            <h3 style="font-family:Georgia,serif;font-size:19px;font-weight:500;margin:0 0 10px;color:var(--ink)">Thank you for checking out our customized template!</h3>
+            <ol style="margin:0;padding-left:20px;font-size:13px;color:var(--ink-soft);line-height:1.75">
+              <li><b>Wait for Your Template</b> – Provided within 1 business day after checkout.</li>
+              <li><b>Send Your Reference Number</b> – Send your order/reference number to the Yamoha seller for verification.</li>
+              <li><b>Wait for Confirmation</b> – We will process and send your customized template once verified.</li>
+            </ol>
+          </div>
+
+          <p style="margin:18px 0 8px;font-size:14px">
+            Order reference: <b id="confirmationRef"></b>
+            <button type="button" class="btn small secondary" style="margin-left:8px;padding:4px 10px" onclick="copyOrderRef()">Copy</button>
+          </p>
+          <span class="status pending">Unpaid &middot; Pending Confirmation</span>
+          <div class="actions" style="justify-content:center;margin-top:28px">
+            <button class="btn" type="button" onclick="showPage('redeem')">Redeem Template</button>
+            <button class="btn secondary" type="button" onclick="showPage('home')">Back to home</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Redeem Code View -->
+    <section class="view" id="redeemPage">
+      <div class="wrap">
+        <div class="eyebrow">Template access</div>
+        <h1 class="page-title">Redeem Template</h1>
+        <p class="sub">Enter your unique <b>One-Time Code</b> (e.g. <code>TPL-7K9Q-M2XD</code>) sent to you in chat after payment confirmation.</p>
+        <div class="panel" style="max-width:620px;margin-top:26px">
+          <form id="redeemForm" class="form-grid" novalidate>
+            <div class="field full">
+              <label for="redeemCodeInput">One-Time Code (Not your Order Number)</label>
+              <input id="redeemCodeInput" required placeholder="e.g. TPL-7K9Q-M2XD" style="text-transform:uppercase">
+            </div>
+            <div class="field full">
+              <button class="btn" id="redeemSubmitBtn" type="submit">Redeem template</button>
+            </div>
+          </form>
+          <div id="redeemResult" style="margin-top:16px"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="#home" onclick="showPage('home');return false">yamoha<span>.</span></a>
+          <p>Small details, made personal.<br>Editable templates.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <div class="footer-links">
+            <a href="#home" onclick="showPage('home');return false">Home</a>
+            <a href="#shop" onclick="navigateToSection('shop');return false">Shop</a>
+            <a href="#about" onclick="navigateToSection('about');return false">About</a>
+            <a href="#redeem" onclick="showPage('redeem');return false">Redeem code</a>
+          </div>
+        </div>
+        <div>
+          <h4>Information</h4>
+          <div class="footer-links">
+            <a href="javascript:void(0)" onclick="openPolicyModal('privacy');return false;">Privacy policy</a>
+            <a href="javascript:void(0)" onclick="openPolicyModal('terms');return false;">Terms &amp; conditions</a>
+            <a href="javascript:void(0)" onclick="openPolicyModal('shopping');return false;">Shopping policy</a>
+          </div>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <div class="footer-links">
+            <p>Official email: <a href="mailto:craftsbyhagi@gmail.com">craftsbyhagi@gmail.com</a></p>
+            <a href="https://www.instagram.com/yamoha.ph" target="_blank" rel="noopener noreferrer">Instagram: @yamoha.ph</a>
+            <a href="https://www.tiktok.com/@yamoha.ph?_r=1&_t=ZS-9CJywfGZ5uQ" target="_blank" rel="noopener noreferrer">TikTok: @yamoha.ph</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> Yamoha. All rights reserved.</span>
+        <span>Made for memories.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Preview Gallery Modal -->
+  <div class="preview-modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle" onclick="if(event.target===this) closePreviewModal()">
+    <div class="preview-dialog">
+      <div class="preview-head">
+        <div>
+          <div class="eyebrow" id="previewCounter">1 / 1</div>
+          <h3 id="previewTitle">Template Preview</h3>
+        </div>
+        <button type="button" class="preview-close" onclick="closePreviewModal()" aria-label="Close preview">&times;</button>
+      </div>
+      <div class="preview-stage"><img id="previewMainImg" src="" alt="Template sample preview"></div>
+      <div class="preview-controls">
+        <button type="button" class="btn secondary small" onclick="stepPreview(-1)">&larr; Previous</button>
+        <button type="button" class="btn small" onclick="stepPreview(1)">Next &rarr;</button>
+      </div>
+      <div class="preview-thumbs" id="previewThumbs"></div>
+    </div>
+  </div>
+
+  <!-- Color Picker Modal -->
+  <div class="preview-modal" id="colorModal" role="dialog" aria-modal="true" aria-labelledby="colorModalTitle" onclick="if(event.target===this) closeColorModal()">
+    <div class="preview-dialog" style="max-width:640px">
+      <div class="preview-head">
+        <div>
+          <div class="eyebrow" id="colorModalType">Select Color</div>
+          <h3 id="colorModalTitle">Choose Your Color</h3>
+        </div>
+        <button type="button" class="preview-close" onclick="closeColorModal()" aria-label="Close color selector">&times;</button>
+      </div>
+      <div class="color-options" id="colorOptions"></div>
+      <div class="preview-stage" style="min-height:240px;max-height:46vh"><img id="colorPreviewImg" src="" alt="Selected color preview" style="max-height:46vh"></div>
+      <div class="preview-thumbs" id="colorPreviewThumbs"></div>
+      <div style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div class="price-wrap">
+          <span class="price" id="colorModalPrice">₱49.00</span>
+          <span class="sub" id="colorModalSelectedLabel" style="font-size:12.5px">Selected: Brown</span>
+        </div>
+        <button type="button" class="btn" onclick="confirmAddColorToCart()">Confirm &amp; Add to Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Policy Info Modal -->
+  <div class="preview-modal" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyTitle" onclick="if(event.target===this) closePolicyModal()">
+    <div class="preview-dialog" style="max-width:560px">
+      <div class="preview-head">
+        <div>
+          <div class="eyebrow">Store Information</div>
+          <h3 id="policyTitle">Policy</h3>
+        </div>
+        <button type="button" class="preview-close" onclick="closePolicyModal()" aria-label="Close policy">&times;</button>
+      </div>
+      <div id="policyBody" class="sub" style="color:var(--ink-soft);font-size:13.5px;line-height:1.75"></div>
+      <div style="margin-top:20px;text-align:right">
+        <button type="button" class="btn small" onclick="closePolicyModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post-Redeem Confirmation Modal -->
+  <div class="preview-modal" id="redeemConfirmModal" role="dialog" aria-modal="true" aria-labelledby="redeemConfirmTitle">
+    <div class="preview-dialog" style="max-width:560px">
+      <div class="preview-head">
+        <div>
+          <div class="eyebrow">Please Read &amp; Confirm</div>
+          <h3 id="redeemConfirmTitle">Terms &amp; Shopping Policy</h3>
+        </div>
+      </div>
+      <div class="sub" style="color:var(--ink-soft);font-size:13.5px;line-height:1.7">
+        <p style="margin-top:0"><b>Terms &amp; Conditions (Summary)</b></p>
+        <ul style="margin:6px 0 14px;padding-left:18px">
+          <li><b>Personal use only.</b> Do not resell, share, or redistribute your template link.</li>
+          <li><b>Link Protection:</b> Sharing or reselling may result in immediate removal of access and link replacement.</li>
+          <li><b>No refunds:</b> All sales are final once redeemed.</li>
+          <li><b>One-time code:</b> Save or bookmark your link right away after confirming.</li>
+        </ul>
+        <p style="margin-top:0"><b>Shopping Policy (Summary)</b></p>
+        <ul style="margin:6px 0 0;padding-left:18px">
+          <li><b>No refunds allowed.</b></li>
+          <li><b>Online payment only.</b> Cash on delivery is not offered.</li>
+        </ul>
+      </div>
+      <div style="margin-top:22px;display:flex;justify-content:flex-end">
+        <button type="button" class="btn full" onclick="confirmRedeemPolicies()">I Confirm &amp; Agree</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_SHEETS_URL = "https://script.google.com/macros/s/AKfycbwRHOUfOspVzfqI1PSTJVyTa4KHOgaUW6Tu7oyYu3EeVt20E2mMvf7hy8b2WhMmrQNN/exec";
+    const ANNIVERSARY_VIDEO_ID = "1fzBJddzGlbpY36Lf8q7bMAavF8yILjGb";
+
+    const PAYMENT_QR_MAP = {
+      15: "1xl7mX-ZkaEipWxyXEp0ufKvH84m_F5q1",
+      25: "1i9ZXtnWtn5XG4gDvIVfwKYTw6u5mFVJd",
+      30: "1yVqp_JlZgfyRTjb19J6v60f-liw5VdBC",
+      35: "1hZmyXS8AuscRVRp_gCY02AwX3hAuKhlj",
+      49: "1G0C0Ty8u3ixXiRc2SD4iwfEWSFm2xcFm",
+      69: "1vg8rCmCYXIaZFd_qq5h-y7AfTuJv0g4M",
+      default: "1-VI4TeV6dZ8GvccCyT2YOy6jPHcGRCyH"
+    };
+
+    const gThumb = id => `https://drive.google.com/thumbnail?id=${id}&sz=w1000`;
+
+    const DEFAULT_PRODUCTS = [
+      { id: "t0", category: "templates", name: "OUR FIRST YEAR TEMPLATE (BROWN)", color: "Brown", swatch: "#7b5a44", isCustomized: false, type: "Editable", oldPrice: 69, price: 49, coverImg: gThumb("1nXMKbJK4qGflTgMRCnV47Tl8RGM8_RLg"), samples: ["1TFVQzoNrhz623faytLMZ192RQr-p7cV4","1gX97ud-fA66Kdfu2tOz37dE1f3Q5adCS","1osenMsrxAjNBAJORbbVdGpap7qGITsYN","1Drzr7HMHwCdM9NFGNWEYERATtlmRIbU4","1awvFsDZ8watca9i7TcjNK20Vc0REXlJR","1pWy8LrvTUMuFhVbSQjBBOtQ24FzmNoKF","1hT0snH9_VHTwixaM-EH2yGNEE3EmnG5g"].map(gThumb), description: "Editable brown template." },
+      { id: "t1", category: "templates", name: "OUR FIRST YEAR TEMPLATE (BURGUNDY)", color: "Burgundy", swatch: "#6e2431", isCustomized: false, type: "Editable", oldPrice: 69, price: 49, coverImg: gThumb("1HDesa4ArqfSCkPpqZZv5Xd9BEQtr9cHx"), samples: ["1ucTHcHYUwjJ2HsOJYVYogI_As2_Bja5o","1jd0PdF8nuIl4jH7SmTvjajGtN8j67D0l","10tkXux4ZO-PRWoSG8D14I7VuSQbA-ivm","1i-UB955o4x59moqvSUL4c-Cf8o4wtc2o","1hyH3T3_u5v2uIbjcKk4cgdqpvzYd6lzh","1VlKRUYARfI9VcJ_tOuvO19h5r5A93sqe","1zrpop72LVpu_kUi4mBbaiBn3-AvS6qjV"].map(gThumb), description: "Editable burgundy template." },
+      { id: "t2", category: "templates", name: "OUR FIRST YEAR TEMPLATE (BLUE)", color: "Blue", swatch: "#35536d", isCustomized: false, type: "Editable", oldPrice: 69, price: 49, coverImg: gThumb("1kWBvSVqBgzko8fCDXFlILmInU1oVQft8"), samples: ["1QzR-jg71tleGH8LDyucosarHgwRhujf5","19MXZ7GpwfJ4cLCG_64CRTqxIzd--JKOD","1Ny_6zvxhb4sFBtxx5SNLFT8dU2LCPPxb","1kf_9EKWk41wVhJXfFkp_Ju7IVUPCnBuW","1dTdj_erAFwALJ4-9HUKvuOz58h3Fntm7","1tAXVvwJYMOIRYQPSfh7mDteyA6jNtAOI","1D7XJUFVY0cnOTZzfpX2usmNf_dqXEx_A"].map(gThumb), description: "Editable blue template." },
+      { id: "t0c", category: "templates", name: "OUR FIRST YEAR TEMPLATE (BROWN) (Customized)", color: "Brown", swatch: "#7b5a44", isCustomized: true, type: "Customized", price: 69, coverImg: gThumb("1nXMKbJK4qGflTgMRCnV47Tl8RGM8_RLg"), samples: [], description: "Customized by Yamoha." },
+      { id: "t1c", category: "templates", name: "OUR FIRST YEAR TEMPLATE (BURGUNDY) (Customized)", color: "Burgundy", swatch: "#6e2431", isCustomized: true, type: "Customized", price: 69, coverImg: gThumb("1HDesa4ArqfSCkPpqZZv5Xd9BEQtr9cHx"), samples: [], description: "Customized by Yamoha." },
+      { id: "t2c", category: "templates", name: "OUR FIRST YEAR TEMPLATE (BLUE) (Customized)", color: "Blue", swatch: "#35536d", isCustomized: true, type: "Customized", price: 69, coverImg: gThumb("1kWBvSVqBgzko8fCDXFlILmInU1oVQft8"), samples: [], description: "Customized by Yamoha." },
+      { id: "t_archive", category: "templates", name: "LOVE BOOK TEMPLATE", type: "Editable", oldPrice: 49, price: 30, coverImg: gThumb("1LTfJNH_0cyxiUr-fHXD3_Y_4-eg23OC7"), samples: ["13Ek8fvhOTmeuoWC6NA1bcD9clLNZGCRW","1wWReKjsoJrEiqfMDLXHFmO2R1dheVO6g","1DXAUsXnxNaF5WSejqhj0O7dkTfJEGDgC","1O0LW8zgcZwk9L51xxjwj6hrpgWi5n9Oh","1kBwz1ms4zmhpde1bk5NWZmuBXWQprUSM","1NnnydWS3VkuYnBoNmnNIeqzqj3fImtFn","1GZ7Wj7ImfwX_tsxLyOngFixR05nJzYw1","1IbVDDLxft5A3kh6bABYZkFwYnsXwIIJW"].map(gThumb), description: "Editable Love Book template." },
+      { id: "t_photobooth", category: "templates", name: "PHOTOBOOTH", type: "Editable", price: 25, coverImg: gThumb("1-_0bMWNkGTSG6SL6-WONhb25t8x4aI2Y"), samples: ["1QlBmcyGL1FnSoJMIZL7wu9YVhOOFFQ9z","1AGRb2TZneNwtitCvKwwYOcC5soR2cmO2"].map(gThumb), description: "Editable Photobooth template." },
+      { id: "t_best2026", category: "templates", name: "BEST OF 2026", type: "Editable", price: 35, coverImg: gThumb("1JIHbvZz3W73CuwlsQz-yuzlBwtasrBZK"), samples: ["1Qzmilysle4U7iishnTWzVtB_zTFwleW3","1pQir-bu6BQP47JsDIb2897DdvS1CVwhq","1_s2fcwMv5lu3r8su_lyhQ9jMWEgMJuQK","1FOXH3rAUL_DOYO36L5btEPFnE57ZUTh"].map(gThumb), description: "Editable Best of 2026 recap template." },
+      { id: "t_bestyear", category: "templates", name: "BEST OF YEAR", type: "Editable", price: 10, coverImg: gThumb("1L5Kgw85_v6P8Xu991y9pmh-QiZWGaW7v"), samples: [gThumb("1fBAPLP2aZrMsKuedTf_Ee6zV3ANQ5Km_")], description: "Editable Best of Year template." },
+      { id: "t_igfriends", category: "templates", name: "IG POST FRIENDS", type: "Editable", price: 25, coverImg: gThumb("1bv_HMNKL4gB830Pcj-eeNkH-azatzxcO"), samples: ["1ruGE1yldoB9O5oaMVw8-OiwTb3se7ago","1_2XsTaNcGM0sEd1GLsvfR8mMvdWZfXgX"].map(gThumb), description: "Editable IG Post Friends template." },
+      { id: "w_anniversary", category: "website", name: "ANNIVERSARY BOOKLET", type: "Website", oldPrice: 59, price: 49, coverImg: gThumb("1DXELMu6uClCLzuY-YGFZHbEvISTW9V81"), samples: ["1h9v0lhjpGXOV5GjqFHwnBU8ysTBfNkjN","1baiTqSpwuuulhXC_znW__6W3b_NRPjNF","1zmXSnfh9LBMpKDj7G7vZZpWjMHQVfX_A","1sxlnraI1Z-W_0ffPIA8U_QD3nRIomygL"].map(gThumb), description: "Interactive anniversary booklet with tutorial video." },
+      { id: "s_inventory", category: "sheet", name: "MONTHLY INVENTORY REPORT SHEET", type: "Sheet", price: 15, coverImg: gThumb("1nL-ATq6jITSzvVvzS2UVkfBK6rVmjhbF"), samples: [gThumb("1timwUHb-9jILVMF17HaKokhOlZrjBkHS")], description: "Track monthly stock and inventory easily." },
+      { id: "s_project", category: "sheet", name: "PROJECT REPORT DASHBOARD", type: "Sheet", price: 15, coverImg: gThumb("11kWMISprGUMaqHNQPadygSD2zxWLn_DO"), samples: [gThumb("1bFuJGgdF_E6n0jrM18kje9HWF4NVlAQ1")], description: "Clean project report dashboard sheet." },
+      { id: "s_assignment", category: "sheet", name: "ASSIGNMENT TRACKER", type: "Sheet", price: 15, coverImg: gThumb("1E2Vzd6gCpnaHAtHMIkoSzgLeL2I7OU5F"), samples: [gThumb("1ktG2qjBumGqKuUIMyFuBjwSqseWsaEmJ")], description: "Organize deadlines and school tasks." },
+      { id: "s_study", category: "sheet", name: "STUDY PLANNER", type: "Sheet", price: 15, coverImg: gThumb("18F9_k5Jirq9NqGc5v6kFnx389eDr6xWe"), samples: [gThumb("1s_wc9v9YdMSHB_NScMy8Gxa8DnvJRZTP")], description: "Plan your study sessions effectively." },
+      { id: "s_calendar", category: "sheet", name: "SCHOOL CALENDAR SHEET", type: "Sheet", price: 49, coverImg: gThumb("1jDfT67r3e2dFBHJJvlYB6_A0r_dZ0kE7"), samples: [gThumb("1YrQ_nvra0HC-9JDiVEhfkSeHuqb0bm97")], description: "Full school calendar tracker sheet." },
+      { id: "sch_class", category: "schedule", name: "CLASS SCHEDULE", type: "Schedule", price: 15, coverImg: gThumb("1jzFBhHCnGDGl6w2KmuuIZlXN-V8zoTfK"), samples: [gThumb("13iayOHia987o1L5vmccYhwiwo2c0eP8N")], description: "Editable class schedule template." },
+      { id: "p_medieval", category: "ppt", name: "ART AND CULTURE IN MEDIEVAL EUROPE", type: "PPT", price: 15, coverImg: gThumb("1mg6QPNpy41QncGFDsE8ZjzW5kijYrI4K"), samples: [gThumb("1mg6QPNpy41QncGFDsE8ZjzW5kijYrI4K")], description: "Editable Medieval Europe presentation deck." },
+      { id: "p_env", category: "ppt", name: "WORLD ENVIRONMENTAL", type: "PPT", oldPrice: 20, price: 15, coverImg: gThumb("1JuBPTS5I_hcJ_dEUNwktSsz5vS2qsrp-"), samples: ["1jIOGpkd-YDq_Qj0gFcJZfSXp2pQ-_xhh","1xDFEuj1NOBwv_3t96zUXfBRECoP7SFqT"].map(gThumb), description: "World Environmental presentation slides." },
+      { id: "p_philo", category: "ppt", name: "PHILOSOPHY SLIDES", type: "PPT", oldPrice: 20, price: 15, coverImg: gThumb("17Mojm1CVOJqxME1Fqeafav_KpwtP9B2E"), samples: ["1nGsfEH-soj8N6aQX3Eo9Rzk_YSAMv-uh","13oljy4oUh-fwhKcaiJFXTBhOnev8HLWq"].map(gThumb), description: "Clean Philosophy slides deck." },
+      { id: "p_notes", category: "ppt", name: "AESTHETIC NOTES FOR SCHOOL", type: "PPT", oldPrice: 20, price: 15, coverImg: gThumb("128VvUZfMZBkqkSQYYw4WAT1vmGl40PCZ"), samples: [gThumb("1QvggJvaVHNRMzIEDfLVH-miunWofzhQT")], description: "Aesthetic school notes presentation." },
+      { id: "p_tangled", category: "ppt", name: "TANGLED PPT", type: "PPT", price: 35, coverImg: gThumb("1oRV0lrk6YtiC5s4uZCstmOniKjWc-ePX"), samples: [gThumb("1MI_8lrRu0XlgKQ04HSlwWzCs-zYWktgp")], description: "Tangled-themed presentation deck." }
+    ];
+
+    const PRODUCT_GROUPS = [
+      { key: "editable", category: "templates", badge: "Editable", title: "OUR FIRST YEAR TEMPLATE", description: "Choose Brown, Burgundy, or Blue.", oldPrice: 69, price: 49, coverImg: DEFAULT_PRODUCTS[0].coverImg, variantIds: ["t0","t1","t2"] },
+      { key: "customized", category: "templates", badge: "Customized", title: "OUR FIRST YEAR TEMPLATE (Customized)", description: "Let Yamoha edit it for you!", price: 69, coverImg: DEFAULT_PRODUCTS[3].coverImg, variantIds: ["t0c","t1c","t2c"] },
+      ...DEFAULT_PRODUCTS.slice(6).map(p => ({
+        key: p.id, category: p.category, badge: p.type, title: p.name, description: p.description, oldPrice: p.oldPrice, price: p.price, coverImg: p.coverImg, singleProductId: p.id
+      }))
+    ];
+
+    const POLICY_CONTENT = {
+      privacy: { title: "Privacy Policy", body: `<p>Yamoha collects only the information needed to process and verify your order.</p><p>We never sell or share your details. Email <b>craftsbyhagi@gmail.com</b> for inquiries.</p>` },
+      terms: { title: "Terms & Conditions", body: `<ul style="margin:0;padding-left:18px"><li><b>Personal use only.</b> Do not resell or share your link.</li><li><b>Link Protection:</b> Sharing detected may result in immediate removal of access.</li><li><b>No refunds.</b> All sales are final once redeemed.</li></ul>` },
+      shopping: { title: "Shopping Policy", body: `<ul style="margin:0;padding-left:18px"><li><b>No refunds allowed.</b></li><li><b>Online payment only.</b> Cash on delivery is not offered.</li><li><b>Support:</b> Instagram/TikTok @yamoha.ph or <b>craftsbyhagi@gmail.com</b>.</li></ul>` }
+    };
+
+    const REVIEWS = [
+      { name: "Clarisse M.", rating: 5, text: "Ang ganda ng layout! Super easy i-edit sa phone, took me less than 15 mins." },
+      { name: "Jomar T.", rating: 4.5, text: "Sulit na sulit for the price. Smooth and fast yung pag-send ng one-time code." },
+      { name: "Ynah D.", rating: 5, text: "Nagustuhan ng friend ko yung gift. Sobrang aesthetic nung burgundy!" },
+      { name: "Kiefer R.", rating: 5, text: "Clean design and very responsive seller. Will definitely order again." },
+      { name: "Trixie L.", rating: 4, text: "Madali lang sundan yung redeem steps. Wait lang konti sa chat reply pero legit." },
+      { name: "Paolo V.", rating: 5, text: "Quick reply sa chat. Legit at sulit! Love the brown template." },
+      { name: "Bea S.", rating: 5, text: "Ordered the customized one kasi tinatamad ako mag-edit haha. Super ganda ng kinalabasan!" },
+      { name: "Mikaela G.", rating: 4.5, text: "Love Book is so cute! Bagay na bagay pang anniversary gift." },
+      { name: "Daniel C.", rating: 5, text: "Very minimalist and thoughtful. My girlfriend actually teared up when she saw it." },
+      { name: "Queen G", rating: 5, text: "Very accommodating and replies really fast !!! i also really love the templates and its so affordable lang din." }
+    ];
+
+    let state = { cart: JSON.parse(localStorage.getItem("yamoha_cart") || "[]"), filter: "all" };
+    let previewImages = [], previewIdx = 0, activeColorGroup = null, selectedVariantId = null, pendingRedeemResult = null;
+    const money = n => "₱" + Number(n || 0).toFixed(2);
+    const save = () => { try { localStorage.setItem("yamoha_cart", JSON.stringify(state.cart)); } catch (e) {} };
+    const isValidGmail = email => /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(String(email || "").trim());
+
+    function copyTextSafe(text, msg) {
+      if (!text) return;
+      const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try { document.execCommand("copy"); toast(msg || "Copied!"); } catch (e) { toast("Please copy manually."); }
+      ta.remove();
+    }
+    function toast(msg) {
+      const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show");
+      clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+    function toggleMobileMenu() {
+      const open = document.getElementById("navlinks").classList.toggle("open");
+      document.getElementById("navBackdrop").classList.toggle("open", open);
+      document.getElementById("menuBtn").setAttribute("aria-expanded", String(open));
+    }
+    function closeMobileMenu() {
+      document.getElementById("navlinks").classList.remove("open");
+      document.getElementById("navBackdrop").classList.remove("open");
+      document.getElementById("menuBtn").setAttribute("aria-expanded", "false");
+    }
+    function showPage(page) {
+      closeMobileMenu();
+      document.getElementById("homePage").style.display = page === "home" ? "block" : "none";
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      if (page !== "home") document.getElementById(page + "Page")?.classList.add("active");
+      document.querySelectorAll(".navlinks a").forEach(a => a.classList.toggle("active", a.dataset.nav === page));
+      if (page === "cart") renderCart();
+      if (page === "checkout") renderCheckout();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function navigateToSection(id) {
+      closeMobileMenu();
+      document.getElementById("homePage").style.display = "block";
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".navlinks a").forEach(a => a.classList.toggle("active", a.dataset.nav === id));
+      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 40);
+    }
+    function setCategoryFilter(filter, btn) {
+      state.filter = filter;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderProducts();
+    }
+    function renderProducts() {
+      const list = state.filter === "all" ? PRODUCT_GROUPS : PRODUCT_GROUPS.filter(g => g.category === state.filter);
+      document.getElementById("productGrid").innerHTML = list.map(g => `
+        <article class="product-card">
+          <div class="product-image">
+            <span class="nfc-badge">${g.badge}</span>
+            <img src="${g.coverImg}" alt="${g.title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="placeholder" style="display:none">Template<br>preview</div>
+          </div>
+          <div class="product-info">
+            <div class="eyebrow" style="font-size:10px;margin-bottom:4px">${g.category}</div>
+            <h3>${g.title}</h3>
+            <p>${g.description}</p>
+            <div class="product-actions">
+              <div class="price-wrap">${g.oldPrice ? `<span class="price-old">${money(g.oldPrice)}</span>` : ""}<span class="price">${money(g.price)}</span></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn secondary small" type="button" onclick="openGroupPreview('${g.key}')">Preview</button>
+                <button class="btn small" type="button" onclick="${g.singleProductId ? `addToCart('${g.singleProductId}')` : `openColorModal('${g.key}')`}">Add to bag</button>
+              </div>
+            </div>
+          </div>
+        </article>`).join("");
+    }
+    function renderReviews() {
+      const track = document.getElementById("reviewsTrack");
+      const cards = REVIEWS.map(r => `<article class="review-card"><div class="review-stars">${"&#9733;".repeat(Math.round(r.rating))}${"&#9734;".repeat(5 - Math.round(r.rating))} <span>${r.rating.toFixed(1)}</span></div><p class="review-text">"${r.text}"</p><div class="review-author">&mdash; ${r.name}</div></article>`).join("");
+      track.innerHTML = cards + cards;
+    }
+    function openGroupPreview(groupKey) {
+      const g = PRODUCT_GROUPS.find(x => x.key === groupKey); if (!g) return;
+      if (g.singleProductId) {
+        const p = DEFAULT_PRODUCTS.find(x => x.id === g.singleProductId);
+        if (p) openPreviewModal(p.name, [p.coverImg, ...(p.samples || [])]);
+        return;
+      }
+      const imgs = [];
+      g.variantIds.forEach(vid => { const v = DEFAULT_PRODUCTS.find(x => x.id === vid); if (v) [v.coverImg, ...(v.samples || [])].forEach(s => { if (s && !imgs.includes(s)) imgs.push(s); }); });
+      openPreviewModal(g.title + " — Samples", imgs);
+    }
+    function openPreviewModal(title, images) {
+      previewImages = (images || []).filter(Boolean); previewIdx = 0;
+      document.getElementById("previewTitle").textContent = title || "Preview";
+      updatePreviewUI(); document.getElementById("previewModal").classList.add("open"); document.body.style.overflow = "hidden";
+    }
+    function closePreviewModal() { document.getElementById("previewModal").classList.remove("open"); document.body.style.overflow = ""; }
+    function stepPreview(dir) { if (!previewImages.length) return; previewIdx = (previewIdx + dir + previewImages.length) % previewImages.length; updatePreviewUI(); }
+    function updatePreviewUI() {
+      document.getElementById("previewMainImg").src = previewImages[previewIdx] || "";
+      document.getElementById("previewCounter").textContent = `${previewIdx + 1} / ${previewImages.length}`;
+      document.getElementById("previewThumbs").innerHTML = previewImages.map((src, i) => `<button type="button" class="preview-thumb ${i === previewIdx ? "active" : ""}" onclick="previewIdx=${i};updatePreviewUI()"><img src="${src}" alt="Sample ${i + 1}"></button>`).join("");
+    }
+    function openColorModal(groupKey) {
+      const g = PRODUCT_GROUPS.find(x => x.key === groupKey); if (!g || !g.variantIds) return;
+      activeColorGroup = g; selectedVariantId = g.variantIds[0];
+      document.getElementById("colorModalType").textContent = g.badge;
+      document.getElementById("colorModalTitle").textContent = g.title;
+      document.getElementById("colorModalPrice").textContent = money(g.price);
+      renderColorModal(); document.getElementById("colorModal").classList.add("open"); document.body.style.overflow = "hidden";
+    }
+    function closeColorModal() { document.getElementById("colorModal").classList.remove("open"); document.body.style.overflow = ""; }
+    function selectColorVariant(id) { selectedVariantId = id; renderColorModal(); }
+    function renderColorModal() {
+      const variants = activeColorGroup.variantIds.map(id => DEFAULT_PRODUCTS.find(p => p.id === id)).filter(Boolean);
+      const selected = variants.find(v => v.id === selectedVariantId) || variants[0];
+      document.getElementById("colorOptions").innerHTML = variants.map(v => `<button type="button" class="color-pill ${v.id === selected.id ? "active" : ""}" onclick="selectColorVariant('${v.id}')"><span class="color-dot" style="background:${v.swatch}"></span>${v.color}</button>`).join("");
+      const imgs = [selected.coverImg, ...(selected.samples || [])].filter(Boolean);
+      document.getElementById("colorPreviewImg").src = imgs[0] || "";
+      document.getElementById("colorModalSelectedLabel").textContent = "Selected: " + selected.color;
+      document.getElementById("colorPreviewThumbs").innerHTML = imgs.map((src, i) => `<button type="button" class="preview-thumb ${i === 0 ? "active" : ""}" onclick="document.getElementById('colorPreviewImg').src='${src}';this.parentElement.querySelectorAll('.preview-thumb').forEach(b=>b.classList.remove('active'));this.classList.add('active')"><img src="${src}" alt="${selected.color}"></button>`).join("");
+    }
+    function confirmAddColorToCart() { if (selectedVariantId) { addToCart(selectedVariantId); closeColorModal(); } }
+    function updateCartCount() { document.getElementById("cartCount").textContent = state.cart.reduce((s, i) => s + i.qty, 0); }
+    function addToCart(id) {
+      const p = DEFAULT_PRODUCTS.find(x => x.id === id); if (!p) return;
+      if (state.cart.find(i => i.id === p.id)) { toast(`You can only add 1 "${p.name}" per order.`); return; }
+      state.cart.push({ id: p.id, name: p.name, price: p.price, coverImg: p.coverImg, qty: 1, isCustomized: !!p.isCustomized, type: p.type, category: p.category });
+      save(); updateCartCount(); toast(`Added "${p.name}" to your bag.`);
+    }
+    function removeItem(id) { state.cart = state.cart.filter(i => i.id !== id); save(); updateCartCount(); renderCart(); }
+    function renderCart() {
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("cartSubtotal").textContent = money(subtotal);
+      document.getElementById("cartTotal").textContent = money(subtotal);
+      document.getElementById("checkoutBtn").disabled = !state.cart.length;
+      document.getElementById("cartItems").innerHTML = state.cart.length
+        ? state.cart.map(i => `<div class="cart-row"><div class="mini-img"><img src="${i.coverImg}" alt="${i.name}"></div><div><div style="font-weight:600;font-size:14px">${i.name}</div><div class="sub" style="font-size:12px;margin:2px 0 8px">${money(i.price)} each</div><button type="button" class="remove" onclick="removeItem('${i.id}')">Remove</button></div><div class="cart-line-price">${money(i.price * i.qty)}</div></div>`).join("")
+        : `<div class="empty-state"><h2>Your bag is empty</h2><p class="sub">Explore our templates and add your favorite design.</p><button class="btn" type="button" onclick="navigateToSection('shop')">Browse templates</button></div>`;
+    }
+    function renderCheckout() {
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("checkoutCustomNotice").classList.toggle("hidden", !state.cart.some(i => i.isCustomized));
+      document.getElementById("checkoutSubtotal").textContent = money(subtotal);
+      document.getElementById("checkoutTotal").textContent = money(subtotal);
+      document.getElementById("checkoutSummary").innerHTML = state.cart.map(i => `<div class="summary-line"><span>${i.qty}&times; ${i.name}</span><b>${money(i.price * i.qty)}</b></div>`).join("");
+    }
+    function showPaymentQr(total) {
+      const id = PAYMENT_QR_MAP[total] || PAYMENT_QR_MAP.default;
+      const box = document.getElementById("paymentQrBox");
+      const img = document.getElementById("paymentQrImg");
+      const link = document.getElementById("paymentQrLink");
+      document.getElementById("paymentQrLabel").textContent = PAYMENT_QR_MAP[total] ? `Amount due: ${money(total)}` : `Total: ${money(total)} — Enter amount manually`;
+      img.dataset.fb = "";
+      img.onerror = function() { if (!this.dataset.fb) { this.dataset.fb = "1"; this.src = `https://drive.google.com/uc?export=view&id=${id}`; } };
+      img.src = gThumb(id);
+      link.href = `https://drive.google.com/file/d/${id}/view`;
+      box.classList.remove("hidden");
+    }
+    document.getElementById("checkoutForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const err = document.getElementById("checkoutError"); err.textContent = "";
+      const fullName = document.getElementById("templateName").value.trim();
+      const gmail = document.getElementById("customerGmail").value.trim();
+      if (!state.cart.length) { err.textContent = "Your bag is empty."; return; }
+      if (!fullName) { err.textContent = "Please enter your full name."; return; }
+      if (!isValidGmail(gmail)) { err.textContent = "Please enter a valid @gmail.com address."; return; }
+      if (!document.getElementById("agree").checked) { err.textContent = "Please agree to the store's terms and conditions."; return; }
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const hasCustomized = state.cart.some(i => i.isCustomized);
+      const orderId = "YAM-" + Date.now().toString(36).toUpperCase();
+      const btn = document.getElementById("submitOrderBtn"); btn.disabled = true; btn.textContent = "Submitting order...";
+      try {
+        await fetch(DEFAULT_SHEETS_URL, {
+          method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ orderId, date: new Date().toISOString(), customerName: fullName, contactNumber: gmail, email: gmail, product: state.cart.map(i => `${i.qty}× ${i.name}`).join(" | "), quantity: state.cart.length, deliveryMethod: hasCustomized ? "Digital Delivery (Customized Template)" : "Digital Delivery (Template)", fullDeliveryAddress: "N/A", voucherCode: "N/A", discount: 0, subtotal, shippingFee: 0, total: subtotal, orderStatus: hasCustomized ? "CUSTOMIZED ORDER – DETAILS NEEDED" : "Pending Confirmation", paymentMethod: "Chat Arrangement", items: state.cart })
+        });
+        document.getElementById("confirmationRef").textContent = orderId;
+        document.getElementById("customizedInstructions").classList.toggle("hidden", !hasCustomized);
+        showPaymentQr(subtotal);
+        state.cart = []; save(); updateCartCount(); e.target.reset(); showPage("confirmation");
+      } catch (ex) { err.textContent = "Could not submit order. Please try again."; }
+      finally { btn.disabled = false; btn.textContent = "Confirm order request"; }
+    });
+    function copyOrderRef() { copyTextSafe(document.getElementById("confirmationRef").textContent.trim(), "Order reference copied!"); }
+    function openPolicyModal(key) {
+      const p = POLICY_CONTENT[key]; if (!p) return;
+      document.getElementById("policyTitle").textContent = p.title;
+      document.getElementById("policyBody").innerHTML = p.body;
+      document.getElementById("policyModal").classList.add("open"); document.body.style.overflow = "hidden";
+    }
+    function closePolicyModal() { document.getElementById("policyModal").classList.remove("open"); document.body.style.overflow = ""; }
+    document.getElementById("redeemForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const code = document.getElementById("redeemCodeInput").value.trim().toUpperCase();
+      const out = document.getElementById("redeemResult"), btn = document.getElementById("redeemSubmitBtn");
+      out.innerHTML = ""; if (!code) { out.innerHTML = `<div class="error">Please enter your one-time code.</div>`; return; }
+      btn.disabled = true; btn.textContent = "Checking code...";
+      try {
+        const res = await fetch(DEFAULT_SHEETS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "redeemcode", code }) });
+        const data = await res.json();
+        if (!data.ok) { out.innerHTML = `<div class="error">${data.message || "Invalid or already used code."}</div>`; return; }
+        pendingRedeemResult = data; document.getElementById("redeemConfirmModal").classList.add("open"); document.body.style.overflow = "hidden";
+      } catch (err) { out.innerHTML = `<div class="error">Unable to verify code right now.</div>`; }
+      finally { btn.disabled = false; btn.textContent = "Redeem template"; }
+    });
+    function confirmRedeemPolicies() {
+      document.getElementById("redeemConfirmModal").classList.remove("open"); document.body.style.overflow = "";
+      if (!pendingRedeemResult) return;
+      const list = Array.isArray(pendingRedeemResult.templates) && pendingRedeemResult.templates.length ? pendingRedeemResult.templates : [{ name: pendingRedeemResult.templateName, url: pendingRedeemResult.templateUrl }];
+      const hasAnniversary = list.some(t => /anniversary booklet/i.test(t.name || ""));
+      document.getElementById("redeemResult").innerHTML = `
+        <div class="notice" style="background:#eef3ec;border-left-color:var(--sage-ink)">
+          <b style="color:var(--sage-ink);font-size:14px">&#10003; Code verified!</b>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+            ${list.map(t => `<div style="padding:12px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-sm)"><b>${t.name}</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn small" href="${t.url}" target="_blank" rel="noopener noreferrer">Open Template</a><button class="btn small secondary" type="button" data-copy-url="${t.url}" onclick="copyTextSafe(this.getAttribute('data-copy-url'),'Link copied!')">Copy Link</button></div></div>`).join("")}
+          </div>
+          ${hasAnniversary ? `<div style="margin-top:14px"><b>Tutorial Video:</b><div style="margin-top:8px;border-radius:8px;overflow:hidden;border:1px solid var(--line)"><iframe src="https://drive.google.com/file/d/${ANNIVERSARY_VIDEO_ID}/preview" width="100%" height="260" allow="autoplay" allowfullscreen style="border:0;display:block"></iframe></div></div>` : ""}
+        </div>`;
+    }
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderProducts(); renderReviews(); updateCartCount();
+  </script>
+</body>
+</html>
